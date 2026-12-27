@@ -1,0 +1,46 @@
+:root { --night: #0b1218; --panel: #131d26; --line: #26343f; --text: #eef1f3; --dim: #a9b5be; --gold: #edd69e; }
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; background: var(--night); color: var(--text); font: 18px/1.6 "Barlow", system-ui, "Segoe UI", Roboto, sans-serif; }
+h1, h2, .brand, .button { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-style: italic; font-weight: 800; }
+h1 { font-size: clamp(3.2rem, 11vw, 7rem); line-height: .9; margin: 0; text-transform: uppercase; }
+h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.05; margin: 0 0 .6rem; }
+p { margin: 0 0 1rem; max-width: 36rem; }
+a { color: var(--gold); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+img { display: block; width: 100%; height: auto; }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.brand { font-size: 1.7rem; color: var(--text); text-decoration: none; }
+footer { border-top: 1px solid var(--line); margin-top: 5rem; color: var(--dim); font-size: 1rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; padding-top: 1.6rem; padding-bottom: 2.4rem; }
+.lead { font-size: 1.25rem; color: var(--dim); }
+.intro { padding: 4.5rem 0 3rem; }
+.intro h1 { margin-bottom: 1.2rem; text-transform: none; }
+.game { display: grid; grid-template-columns: 1.55fr 1fr; background: var(--panel); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; }
+.game img { height: 100%; object-fit: cover; object-position: 78% 50%; }
+.game div { padding: 2rem; align-self: center; }
+.game p { color: var(--dim); }
+.button { display: inline-block; font-size: 1.35rem; background: #fff; color: #111a22; padding: .5rem 1.3rem; border-radius: 8px; text-decoration: none; }
+.hero { background: linear-gradient(to top, var(--night) 2%, rgba(11,18,24,.25) 60%, rgba(11,18,24,.55)), url("images/stadium-large.jpg") 50% 45% / cover; }
+.hero .wrap { min-height: min(80vh, 44rem); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 7rem; padding-bottom: 2.5rem; }
+.hero h1 span { color: var(--gold); }
+.hero p { font-size: 1.3rem; margin: 1.2rem 0 0; }
+.soon { color: var(--gold); font-weight: 600; }
+.row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem; align-items: center; margin-top: 4.5rem; }
+.row.flip { grid-template-columns: 1fr 1.6fr; }
+.row.flip img { order: 2; }
+.row img, .shots img { border-radius: 10px; }
+.row p { color: var(--dim); }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 4.5rem; }
+.note { color: var(--dim); font-size: 1rem; margin-top: 3rem; }
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .game, .row, .row.flip, .shots { grid-template-columns: 1fr; }
+  .row { gap: 1.2rem; margin-top: 3.2rem; }
+  .row.flip img { order: 0; }
+  .shots { margin-top: 3.2rem; }
+  .game img { height: auto; }
+  .game div { padding: 1.4rem; }
+  .intro { padding: 3rem 0 2rem; }
+}
